@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Dashboard - HOD Assist</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="./css/chatbot.css">
+
+  <style>
+    /* KSRCT Branding & Light/Dark Theme colors */
+    body {
+      background-color: var(--bg-primary) !important;
+      color: var(--text-primary) !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-workspace {
+      background-color: var(--bg-primary) !important;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar: Display ONLY HOD profile & Logout */
+    .sidebar {
+      width: 320px;
+      background: var(--bg-card);
+      border-right: 1.5px solid var(--border-color);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: fixed;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      box-sizing: border-box;
+      z-index: 100;
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .sidebar-profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .sidebar-profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid var(--primary-color);
+      box-shadow: var(--shadow-accent);
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .sidebar-profile-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-profile-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-profile-dept {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .sidebar-profile-email {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      word-break: break-all;
+      margin-bottom: 30px;
+    }
+
+    .btn-sidebar-logout {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #EF4444;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-top: auto;
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+      border-color: transparent;
+    }
+
+    /* Main Content Area */
+    .main-workspace-content {
+      margin-left: 320px;
+      width: calc(100% - 320px);
+      padding: 60px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .workspace-header-bar {
+      margin-bottom: 48px;
+      text-align: left;
+    }
+
+    .workspace-header-bar h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .workspace-header-bar p {
+      font-size: 0.95rem;
+      color: #888888;
+    }
+
+    /* Two-Card Grid Layout */
+    .dashboard-console-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .console-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg); /* 12px rounded */
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+
+    .console-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-orange-gold);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .console-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-premium), var(--shadow-accent);
+    }
+
+    .console-card:hover::before {
+      opacity: 1;
+    }
+
+    .console-card-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .console-card:hover .console-card-icon {
+      transform: scale(1.1);
+    }
+
+    .console-card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .console-card-metric {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .console-card-metric strong {
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .console-card-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 107, 0, 0.05);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      color: var(--primary-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .console-card:hover .console-card-btn {
+      background: var(--gradient-orange-gold);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Spinner -->
+  <div class="loader-wrapper" id="loaderWrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="dashboard-workspace" id="hodDashboardArea">
+    
+    <!-- Left Sidebar: Displays ONLY HOD profile and logout -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile-card">
+        <img src="./assets/logo/hod.png" alt="Dr. R. Poonkuzhali" class="sidebar-profile-img">
+        <h3 class="sidebar-profile-name">Dr. R. Poonkuzhali</h3>
+        <span class="sidebar-profile-title">Professor & Head</span>
+        <p class="sidebar-profile-dept">Department of Information Technology</p>
+        <span class="sidebar-profile-email">poonkuzhali.it@ksrct.ac.in</span>
+        
+        <button class="btn-sidebar-logout" onclick="localStorage.clear(); window.location.href='index.html';">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-workspace-content">
+      
+      <!-- Top header title bar -->
+      <div class="workspace-header-bar" style="max-width: 1000px; width: 100%;">
+        <div>
+          <h1>HOD Control Panel</h1>
+          <p>Information Technology Academic Administration Console</p>
+        </div>
+      </div>
+
+      <!-- Two Large Console Cards -->
+      <section class="dashboard-console-grid">
+        
+        <!-- STUDENTS CARD -->
+        <div class="console-card" onclick="window.location.href='students.html'">
+          <div class="console-card-icon"><i class="fa-solid fa-user-graduate"></i></div>
+          <h2 class="console-card-title">STUDENTS</h2>
+          <div class="console-card-metric">
+            Total Students : <strong id="totalStudentsCount">0</strong>
+          </div>
+          <a href="students.html" class="console-card-btn">
+            <span>View</span> <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+
+        <!-- FACULTY CARD -->
+        <div class="console-card" onclick="window.location.href='faculty.html'">
+          <div class="console-card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+          <h2 class="console-card-title">FACULTY</h2>
+          <div class="console-card-metric">
+            Total Faculty : <strong id="totalFacultyCount">0</strong>
+          </div>
+          <a href="faculty.html" class="console-card-btn">
+            <span>View</span> <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/chatbot.js"></script>
+</body>
+</html>

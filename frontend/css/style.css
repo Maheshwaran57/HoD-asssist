@@ -1,0 +1,470 @@
+/* ==========================================================================
+   HOD ASSIST - COLLEGE LOGO COLOR MIX (style.css)
+   ========================================================================== */
+
+/* --- Import Poppins Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* --- CSS Variables & Design Tokens --- */
+:root {
+  /* Default KSRCT Dark Navy/Orange logo theme */
+  --bg-primary: #07162b;           /* Deep Navy Blue */
+  --bg-secondary: #0b2240;         /* Dark Navy Base */
+  --bg-card: #132c54;              /* Card Navy */
+  
+  --primary-color: #FF6B00;       /* Orange accent */
+  --primary-hover: #E05E00;
+  --secondary-color: #FFA726;     /* Gold Accent */
+  --secondary-hover: #FB8C00;
+  
+  --text-primary: #FFFFFF;         /* White text for visibility */
+  --text-muted: #AAAAAA;           /* Gray muted text */
+  --border-color: rgba(244, 129, 32, 0.15);
+  --border-glass: rgba(244, 129, 32, 0.15);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-accent: 0 4px 15px rgba(255, 107, 0, 0.3);
+  --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.6);
+  
+  --gradient-orange-gold: linear-gradient(135deg, #FF6B00 0%, #FFA726 100%);
+  --gradient-orange-hover: linear-gradient(135deg, #FFA726 0%, #FF6B00 100%);
+  
+  --radius-md: 12px;              /* Strictly 12px rounded corners */
+  --radius-lg: 12px;              /* Strictly 12px rounded corners */
+  --radius-full: 9999px;
+  
+  --glass-bg: rgba(19, 44, 84, 0.95);
+  --glass-blur: 20px;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s ease;
+  
+  --sidebar-width: 320px;
+
+  /* Compatibility Mapping to support legacy styles */
+  --bg-navy-dark: var(--bg-primary);
+  --bg-navy-base: var(--bg-secondary);
+  --bg-navy-card: var(--bg-card);
+  --text-white: var(--text-primary);
+  --border-glass: var(--border-color);
+  --orange-primary: var(--primary-color);
+  --gold-accent: var(--secondary-color);
+  --shadow-orange-glow: var(--shadow-accent);
+}
+
+/* --- Global Reset & Base Setup --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* --- Loader Spinner Overlay --- */
+.loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.loader-wrapper.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 107, 0, 0.1);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.05);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Premium Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md); /* 12px rounded */
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gradient-orange-gold);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 107, 0, 0.08);
+  color: var(--primary-color);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 107, 0, 0.15);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* --- Toast Notification System --- */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md); /* 12px */
+  background: rgba(19, 44, 84, 0.85);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-premium);
+  color: var(--text-white);
+  pointer-events: auto;
+  transform: translateY(-40px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-success { border-left: 4px solid var(--orange-primary); }
+.toast-error { border-left: 4px solid #ef4444; }
+.toast-info { border-left: 4px solid var(--gold-accent); }
+
+/* ==========================================================================
+   HOD LOGIN PAGE LAYOUT
+   ========================================================================== */
+
+.login-page-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: var(--gradient-dark-navy);
+  padding: 24px;
+  z-index: 10;
+}
+
+/* Glowing Neon Background Spots using Mixed College Colors */
+.glow-spot {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-spot-1 {
+  background: var(--orange-primary);
+  top: 15%;
+  left: 15%;
+}
+
+.glow-spot-2 {
+  background: var(--gold-accent);
+  bottom: 15%;
+  right: 15%;
+}
+
+/* Modern Glass Card with College Navy Backdrop */
+.login-glass-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1.5px solid var(--border-glass);
+  border-radius: var(--radius-lg); /* 12px rounded */
+  padding: 40px;
+  box-shadow: var(--shadow-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orange/Gold accent line top */
+.login-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-orange-gold);
+}
+
+.login-brand-header {
+  margin-bottom: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-brand-header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-white);
+  letter-spacing: -0.01em;
+}
+
+.login-brand-header p {
+  font-size: 0.82rem;
+  color: var(--gold-accent);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Forms Fields styling */
+.login-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input-wrapper {
+  position: relative;
+}
+
+.form-input-wrapper i.input-icon-left {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.form-input-wrapper input {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  border-radius: var(--radius-md); /* 12px rounded */
+  border: 1.5px solid var(--border-glass);
+  background: rgba(7, 22, 43, 0.65);
+  color: var(--text-white);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.form-input-wrapper input:focus {
+  border-color: var(--orange-primary);
+  background: var(--bg-navy-base);
+  box-shadow: 0 0 10px rgba(244, 129, 32, 0.15);
+}
+
+/* Eyeball password toggle */
+.toggle-password-eye-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+.toggle-password-eye-icon:hover {
+  color: var(--orange-primary);
+}
+
+/* Checkboxes and options */
+.form-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.remember-me-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.remember-me-checkbox input {
+  cursor: pointer;
+  accent-color: var(--orange-primary);
+}
+
+.forgot-password-link {
+  color: var(--gold-accent);
+  transition: all var(--transition-fast);
+}
+
+.forgot-password-link:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+/* Submit Action Button */
+.btn-login-submit {
+  width: 100%;
+  padding: 13px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Validation error labels */
+.validation-error-label {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 4px;
+  display: none;
+  font-weight: 500;
+}
+
+.form-field-group.input-error input {
+  border-color: #ef4444 !important;
+}
+
+.form-field-group.input-error i.input-icon-left {
+  color: #ef4444 !important;
+}
+
+/* Success Modal Overlay when Login validates */
+.success-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(7, 22, 43, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.success-modal-overlay.active {
+  display: flex;
+}
+
+.success-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-navy-card);
+  border: 1.5px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 36px 30px;
+  box-shadow: var(--shadow-premium);
+  text-align: center;
+  position: relative;
+  animation: successSlide 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes successSlide {
+  from { transform: scale(0.95) translateY(10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.success-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gradient-orange-gold);
+}
+
+.success-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(244, 129, 32, 0.1);
+  color: var(--orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 15px rgba(244, 129, 32, 0.15);
+}
+
+/* --- Responsive LoginPage --- */
+@media (max-width: 480px) {
+  .login-glass-card {
+    padding: 30px 20px;
+  }
+}

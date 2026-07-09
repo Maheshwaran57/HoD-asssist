@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Directory - HOD Assist</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="./css/chatbot.css">
+
+  <style>
+    /* KSRCT Branding & Light/Dark Theme colors */
+    body {
+      background-color: var(--bg-primary) !important;
+      color: var(--text-primary) !important;
+      font-family: 'Poppins', sans-serif;
+      overflow-y: auto !important;
+      height: auto !important;
+    }
+
+    .dashboard-workspace {
+      background-color: var(--bg-primary) !important;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar: Display ONLY HOD profile & Logout */
+    .sidebar {
+      width: 320px;
+      background: var(--bg-card);
+      border-right: 1.5px solid var(--border-color);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: fixed;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      box-sizing: border-box;
+      z-index: 100;
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .sidebar-profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .sidebar-profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid var(--primary-color);
+      box-shadow: var(--shadow-accent);
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .sidebar-profile-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-profile-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-profile-dept {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .sidebar-profile-email {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      word-break: break-all;
+      margin-bottom: 30px;
+    }
+
+    .btn-sidebar-logout {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #EF4444;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-top: auto;
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+      border-color: transparent;
+    }
+
+    /* Main Content Area */
+    .main-workspace-content {
+      margin-left: 320px;
+      width: calc(100% - 320px);
+      padding: 60px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .workspace-header-bar {
+      margin-bottom: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .workspace-header-bar h1,
+    .workspace-header-bar h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .workspace-header-bar p {
+      font-size: 0.95rem;
+      color: #888888;
+    }
+
+    .btn-header-back {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-header-back:hover {
+      background: var(--gradient-orange-gold);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-accent);
+    }
+
+    .data-panel-card {
+      background: var(--bg-card) !important;
+      border: 1.5px solid var(--border-color) !important;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Spinner -->
+  <div class="loader-wrapper" id="loaderWrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="dashboard-workspace" id="facultyTableArea">
+    
+    <!-- Left Sidebar: Displays ONLY HOD profile and logout -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile-card">
+        <img src="./assets/logo/hod.png" alt="Dr. R. Poonkuzhali" class="sidebar-profile-img">
+        <h3 class="sidebar-profile-name">Dr. R. Poonkuzhali</h3>
+        <span class="sidebar-profile-title">Professor & Head</span>
+        <p class="sidebar-profile-dept">Department of Information Technology</p>
+        <span class="sidebar-profile-email">poonkuzhali.it@ksrct.ac.in</span>
+        
+        <button class="btn-sidebar-logout" onclick="localStorage.clear(); window.location.href='index.html';">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-workspace-content">
+      
+      <!-- Top header bar -->
+      <div class="workspace-header-bar" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div>
+          <h1>Faculty Directory</h1>
+          <p>Register, query, update, or remove department faculty profiles.</p>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <a href="dashboard.html" class="btn-header-back">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Database Panel -->
+      <section class="data-panel-card glass-panel">
+        <div class="data-panel-header" style="flex-direction: column; align-items: stretch; gap: 15px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <!-- Search input filter -->
+            <div class="header-search-wrapper" style="display:block; width:280px; margin: 0;">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="facultySearch" placeholder="Search by name, ID, specialization...">
+            </div>
+
+            <button class="btn btn-primary" id="openAddFacultyModal">
+              <i class="fa-solid fa-user-plus"></i> Add Faculty Member
+            </button>
+          </div>
+
+          <!-- Filter Dropdowns Row -->
+          <div class="filter-dropdowns-row" style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <select id="filterDesignation" style="min-width: 160px; padding: 10px 14px; border-radius: 6px; background: var(--bg-secondary); border: 1.5px solid var(--border-color); color: var(--text-primary);">
+              <option value="">All Designations</option>
+              <option value="Professor">Professor</option>
+              <option value="Associate Professor">Associate Professor</option>
+              <option value="Assistant Professor">Assistant Professor</option>
+            </select>
+            <select id="filterSpecialization" style="min-width: 180px; padding: 10px 14px; border-radius: 6px; background: var(--bg-secondary); border: 1.5px solid var(--border-color); color: var(--text-primary);">
+              <option value="">All Specializations</option>
+            </select>
+            <select id="filterCourse" style="min-width: 180px; padding: 10px 14px; border-radius: 6px; background: var(--bg-secondary); border: 1.5px solid var(--border-color); color: var(--text-primary);">
+              <option value="">All Courses</option>
+            </select>
+            <select id="filterYear" style="min-width: 140px; padding: 10px 14px; border-radius: 6px; background: var(--bg-secondary); border: 1.5px solid var(--border-color); color: var(--text-primary);">
+              <option value="">All Years</option>
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+              <option value="IV Year">IV Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Faculty cards grid container -->
+        <div id="facultyCardsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; margin-bottom: 24px;">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CRUD POPUP FORM MODAL -->
+  <div class="modal-overlay" id="facultyModal">
+    <div class="modal-card glass-panel" style="max-width: 460px;">
+      <div class="modal-header-section">
+        <h3 id="facultyModalTitle">Register Faculty Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body-section">
+        <form id="facultyForm">
+          <!-- Faculty ID -->
+          <div class="form-group-box">
+            <label for="facId">Faculty ID Code</label>
+            <input type="text" id="facId" placeholder="e.g. FACIT008" required>
+          </div>
+          <!-- Full Name -->
+          <div class="form-group-box">
+            <label for="facName">Faculty Name</label>
+            <input type="text" id="facName" placeholder="e.g. Dr. K. Srinivasan" required>
+          </div>
+          <!-- Course Handling -->
+          <div class="form-group-box">
+            <label for="facSubject">Course Handling</label>
+            <input type="text" id="facSubject" placeholder="e.g. Machine Learning" required>
+          </div>
+          <!-- Year Handling -->
+          <div class="form-group-box">
+            <label for="facYear">Year Handling</label>
+            <select id="facYear">
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+              <option value="IV Year">IV Year</option>
+            </select>
+          </div>
+          <!-- Email -->
+          <div class="form-group-box">
+            <label for="facEmail">Email Address</label>
+            <input type="email" id="facEmail" placeholder="e.g. user.staff@college.edu" required>
+          </div>
+          <!-- Phone Number -->
+          <div class="form-group-box">
+            <label for="facPhone">Phone Number</label>
+            <input type="tel" id="facPhone" placeholder="e.g. 9876543210" required>
+          </div>
+
+          <div class="modal-footer-btn-row" style="margin-top: 20px;">
+            <button type="button" class="btn btn-secondary" id="cancelFacultyForm">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Faculty</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW DETAIL CARD MODAL -->
+  <div class="modal-overlay" id="facultyDetailModal">
+    <div class="modal-card glass-panel" style="max-width: 440px;">
+      <div class="modal-header-section">
+        <h3>Faculty Member Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body-section" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="detail-item-row"><span class="label">Faculty ID:</span><span class="value" id="detFacId">--</span></div>
+        <div class="detail-item-row"><span class="label">Faculty Name:</span><span class="value" id="detFacName">--</span></div>
+        <div class="detail-item-row"><span class="label">Course Handling:</span><span class="value" id="detFacSubject">--</span></div>
+        <div class="detail-item-row"><span class="label">Year Handling:</span><span class="value" id="detFacYear">--</span></div>
+        <div class="detail-item-row"><span class="label">Email Address:</span><span class="value" id="detFacEmail">--</span></div>
+        <div class="detail-item-row"><span class="label">Phone Number:</span><span class="value" id="detFacPhone">--</span></div>
+        <div class="modal-footer-btn-row" style="margin-top: 12px;">
+          <button type="button" class="btn btn-primary" id="closeDetailFacultyBtn">Close Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/chatbot.js"></script>
+
+  <script>
+    // Local loader and mobile toggles script
+    document.addEventListener('DOMContentLoaded', () => {
+      const loader = document.getElementById('loaderWrapper');
+      if (loader) {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.style.display = 'none', 300);
+        }, 300);
+      }
+    });
+  </script>
+</body>
+</html>

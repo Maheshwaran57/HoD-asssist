@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Login - HOD Assist</title>
+  <meta name="description" content="Secure administrative access for HOD Assist Department Management System.">
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Loading Spinner -->
+  <div class="loader-wrapper" id="loaderWrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Background Glowing Accents (Mixed Logo Colors) -->
+  <div class="glow-spot glow-spot-1"></div>
+  <div class="glow-spot glow-spot-2"></div>
+
+  <!-- Centered login container -->
+  <div class="login-page-container">
+    <div class="login-glass-card">
+      <div class="login-brand-header">
+        <!-- College Logo -->
+        <img src="./assets/logo/college-logo.png" alt="K.S. Rangasamy College of Technology Logo" style="width: 120px; height: auto; margin-bottom: 16px;">
+        <h1>HOD Assist</h1>
+        <p>Department Management System</p>
+      </div>
+
+      <form class="login-form-container" id="adminLoginForm" novalidate>
+        <!-- Username -->
+        <div class="form-field-group">
+          <label for="adminUsername">Username</label>
+          <div class="form-input-wrapper">
+            <i class="fa-solid fa-user-shield input-icon-left"></i>
+            <input type="text" id="adminUsername" placeholder="e.g. admin">
+          </div>
+          <span class="validation-error-label" id="userError">Username is required.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-field-group">
+          <label for="adminPassword">Password</label>
+          <div class="form-input-wrapper">
+            <i class="fa-solid fa-lock input-icon-left"></i>
+            <input type="password" id="adminPassword" placeholder="••••••••">
+            <i class="fa-solid fa-eye toggle-password-eye-icon" id="togglePassAdmin"></i>
+          </div>
+          <span class="validation-error-label" id="passError">Password is required.</span>
+        </div>
+
+        <!-- Options -->
+        <div class="form-options-row">
+          <label class="remember-me-checkbox">
+            <input type="checkbox" id="showStudentPassToggle"> Show Password
+          </label>
+          <a href="#" class="forgot-password-link" id="adminForgotBtn">Forgot Password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-login-submit">
+          <i class="fa-solid fa-key"></i> Authenticate HOD
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS DIALOG POPUP -->
+  <div class="success-modal-overlay" id="successModal">
+    <div class="success-card glass-panel">
+      <div class="success-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:8px; color:var(--gold-accent);">Authentication Successful</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:20px; line-height:1.5;">
+        Welcome back, HOD. Credentials validated successfully under secure access codes. Ready to connect with Spring Boot rest controllers and MySQL database layers.
+      </p>
+      <button class="btn btn-primary" id="successCloseBtn" style="width:100%;">Return to Portal</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/validation.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

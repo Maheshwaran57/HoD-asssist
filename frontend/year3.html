@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>III Year Students - HOD Assist</title>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="./css/chatbot.css">
+
+  <style>
+    /* KSRCT Branding & Light/Dark Theme colors */
+    body {
+      background-color: var(--bg-primary) !important;
+      color: var(--text-primary) !important;
+      font-family: 'Poppins', sans-serif;
+      overflow-y: auto !important;
+      height: auto !important;
+    }
+
+    .dashboard-workspace {
+      background-color: var(--bg-primary) !important;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar: Display ONLY HOD profile & Logout */
+    .sidebar {
+      width: 320px;
+      background: var(--bg-card);
+      border-right: 1.5px solid var(--border-color);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: fixed;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      box-sizing: border-box;
+      z-index: 100;
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .sidebar-profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .sidebar-profile-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid var(--primary-color);
+      box-shadow: var(--shadow-accent);
+      margin-bottom: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .sidebar-profile-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .sidebar-profile-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-profile-dept {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .sidebar-profile-email {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      word-break: break-all;
+      margin-bottom: 30px;
+    }
+
+    .btn-sidebar-logout {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #EF4444;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-top: auto;
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+      border-color: transparent;
+    }
+
+    /* Main Content Area */
+    .main-workspace-content {
+      margin-left: 320px;
+      width: calc(100% - 320px);
+      padding: 60px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .workspace-header-bar {
+      margin-bottom: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .workspace-header-bar h1,
+    .workspace-header-bar h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .workspace-header-bar p {
+      font-size: 0.95rem;
+      color: #888888;
+    }
+
+    .btn-header-back {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-header-back:hover {
+      background: var(--gradient-orange-gold);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-accent);
+    }
+
+    .data-panel-card {
+      background: var(--bg-card) !important;
+      border: 1.5px solid var(--border-color) !important;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft) !important;
+    }
+
+    /* Modal size and responsiveness improvements */
+    .modal-card {
+      max-width: 680px !important;
+      width: 90% !important;
+      max-height: 90vh !important;
+      overflow-y: auto !important;
+      padding: 24px !important;
+      border-radius: var(--radius-lg) !important;
+    }
+    .form-group-box {
+      margin-bottom: 0 !important;
+    }
+    .form-group-box label {
+      font-size: 0.76rem !important;
+      margin-bottom: 4px !important;
+      color: var(--text-muted) !important;
+    }
+    .form-group-box input, .form-group-box select {
+      padding: 8px 12px !important;
+      font-size: 0.8rem !important;
+    }
+    .form-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .form-grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Actions Filtering Row */
+    .filter-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-inputs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .filter-select {
+      background: rgba(28, 28, 28, 0.9);
+      color: var(--text-white);
+      border: 1px solid var(--border-glass);
+      padding: 8px 12px;
+      border-radius: var(--radius-md); /* 12px rounded */
+      font-size: 0.78rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: #ff6b00;
+    }
+
+    /* Status Badges */
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-yellow {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .badge-orange {
+      background: rgba(244, 129, 32, 0.15);
+      color: #f48120;
+      border: 1px solid rgba(244, 129, 32, 0.2);
+    }
+
+    .badge-red {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Spinner -->
+  <div class="loader-wrapper" id="loaderWrapper">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="dashboard-workspace" id="yearStudentsWorkspace">
+    
+    <!-- Left Sidebar: Displays ONLY HOD profile and logout -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile-card">
+        <img src="./assets/logo/hod.png" alt="Dr. R. Poonkuzhali" class="sidebar-profile-img">
+        <h3 class="sidebar-profile-name">Dr. R. Poonkuzhali</h3>
+        <span class="sidebar-profile-title">Professor & Head</span>
+        <p class="sidebar-profile-dept">Department of Information Technology</p>
+        <span class="sidebar-profile-email">poonkuzhali.it@ksrct.ac.in</span>
+        
+        <button class="btn-sidebar-logout" onclick="localStorage.clear(); window.location.href='index.html';">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-workspace-content">
+      
+      <!-- Top header bar -->
+      <div class="workspace-header-bar" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div>
+          <h1 id="dynamicYearTitle">III Year Students</h1>
+          <p>Register, query, update, or remove academic year database records.</p>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <a href="students.html" class="btn-header-back">
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Year CRUD Database Panel -->
+      <section class="data-panel-card glass-panel" style="background: var(--bg-card) !important; border: 1.5px solid var(--border-color) !important; box-shadow: var(--shadow-soft) !important;">
+        <div class="filter-actions-bar" style="display: flex; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <div class="header-search-wrapper" style="display:block; width:280px; position: relative;">
+              <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 12px; color: var(--text-muted);"></i>
+              <input type="text" id="yearStudentSearch" placeholder="Search student by name or ID..." style="padding-left: 32px; width: 100%; box-sizing: border-box; height: 38px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
+            </div>
+            <select id="filterSectionDropdown" style="height: 38px; padding: 0 12px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; outline: none; cursor: pointer;">
+              <option value="All">All Sections</option>
+              <option value="A">Section A</option>
+              <option value="B">Section B</option>
+            </select>
+          </div>
+
+          <div>
+            <button class="btn btn-primary" id="openAddStudentModal" style="padding: 0 16px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <i class="fa-solid fa-user-plus"></i> Add Student
+            </button>
+          </div>
+        </div>
+
+        <!-- Year Table Grid -->
+        <div class="data-table-responsive">
+          <table class="dark-custom-table" id="yearStudentsTable">
+            <thead>
+              <tr>
+                <th>Register Number</th>
+                <th>Student Name</th>
+                <th>Gender</th>
+                <th>CGPA</th>
+                <th>Attendance %</th>
+                <th>Arrears</th>
+                <th>Section</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated via Javascript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="table-pagination-nav" style="margin-top: 16px;">
+          <span class="pagination-info-text" id="yearPaginationInfo">Showing 0 to 0 of 0 entries</span>
+          <div class="pagination-btns-wrapper">
+            <button class="pagination-arrow-btn" id="yearPrevPageBtn" disabled><i class="fa-solid fa-angle-left"></i></button>
+            <button class="pagination-arrow-btn" id="yearNextPageBtn" disabled><i class="fa-solid fa-angle-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CRUD POPUP FORM MODAL -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header-section">
+        <h3 id="studentModalTitle">Register Student Profile</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body-section">
+        <form id="studentForm">
+          <div class="form-grid-2col">
+            <!-- Column 1 -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="form-group-box">
+                <label for="studId">Register Number</label>
+                <input type="text" id="studId" placeholder="e.g. IT2023008" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studGender">Gender</label>
+                <select id="studGender">
+                  <option value="Male">Male</option>
+                  <option value="Female" selected>Female</option>
+                </select>
+              </div>
+              <div class="form-group-box">
+                <label for="studYear">Academic Year</label>
+                <select id="studYear">
+                  <option value="I Year">I Year</option>
+                  <option value="II Year">II Year</option>
+                  <option value="III Year">III Year</option>
+                  <option value="IV Year">IV Year</option>
+                </select>
+              </div>
+              <div class="form-group-box">
+                <label for="studGpa">Cumulative GPA (CGPA)</label>
+                <input type="text" id="studGpa" placeholder="e.g. 8.5" maxlength="4" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studArrears">Current Arrears</label>
+                <input type="number" id="studArrears" placeholder="e.g. 0" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studPhone">Contact Number</label>
+                <input type="tel" id="studPhone" placeholder="e.g. 9876543210" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studAddress">Address</label>
+                <input type="text" id="studAddress" placeholder="e.g. 123 Street Name" required>
+              </div>
+            </div>
+            <!-- Column 2 -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="form-group-box">
+                <label for="studName">Student Name</label>
+                <input type="text" id="studName" placeholder="e.g. Swetha Mohan" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studSection">Section</label>
+                <select id="studSection">
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                </select>
+              </div>
+              <div class="form-group-box">
+                <label for="studDob">Date of Birth</label>
+                <input type="date" id="studDob" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studAttn">Attendance %</label>
+                <input type="number" id="studAttn" placeholder="e.g. 92.5" step="0.1" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studEmail">Email Address</label>
+                <input type="email" id="studEmail" placeholder="e.g. swetha.it@college.edu" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studParentPhone">Parent Contact</label>
+                <input type="tel" id="studParentPhone" placeholder="e.g. 9876543200" required>
+              </div>
+              <div class="form-group-box">
+                <label for="studBloodGroup">Blood Group</label>
+                <input type="text" id="studBloodGroup" placeholder="e.g. O+ve" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer-btn-row" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px;">
+            <button type="button" class="btn btn-secondary" id="cancelStudentForm">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW DETAIL CARD MODAL -->
+  <div class="modal-overlay" id="studentDetailModal">
+    <div class="modal-card glass-panel" style="max-width: 440px;">
+      <div class="modal-header-section">
+        <h3>Student Account Card</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body-section" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="detail-item-row"><span class="label">Register ID:</span><span class="value" id="detStudId">--</span></div>
+        <div class="detail-item-row"><span class="label">Student Name:</span><span class="value" id="detStudName">--</span></div>
+        <div class="detail-item-row"><span class="label">Gender:</span><span class="value" id="detStudGender">--</span></div>
+        <div class="detail-item-row"><span class="label">Section:</span><span class="value" id="detStudSection">--</span></div>
+        <div class="detail-item-row"><span class="label">Date of Birth:</span><span class="value" id="detStudDob">--</span></div>
+        <div class="detail-item-row"><span class="label">CGPA:</span><span class="value" id="detStudGpa">--</span></div>
+        <div class="detail-item-row"><span class="label">Attendance Rate:</span><span class="value" id="detStudAttn">--</span></div>
+        <div class="detail-item-row"><span class="label">Current Arrears:</span><span class="value" id="detStudArrears">--</span></div>
+        <div class="detail-item-row"><span class="label">Email Address:</span><span class="value" id="detStudEmail">--</span></div>
+        <div class="detail-item-row"><span class="label">Contact Phone:</span><span class="value" id="detStudPhone">--</span></div>
+        <div class="detail-item-row"><span class="label">Parent Contact:</span><span class="value" id="detStudParentPhone">--</span></div>
+        <div class="detail-item-row"><span class="label">Address:</span><span class="value" id="detStudAddress">--</span></div>
+        <div class="detail-item-row"><span class="label">Blood Group:</span><span class="value" id="detStudBloodGroup">--</span></div>
+        <div class="modal-footer-btn-row" style="margin-top: 12px;">
+          <button type="button" class="btn btn-primary" id="closeDetailStudentBtn">Close Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/chatbot.js"></script>
+  <script src="./js/year-crud.js"></script>
+</body>
+</html>
